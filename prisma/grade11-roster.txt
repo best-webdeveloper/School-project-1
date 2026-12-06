@@ -1,0 +1,382 @@
+                                             SEX
+NO
+                            NAME (11A)
+
+ 1   ABENEZER YARED MERID                M
+
+ 2   AMEN ELIAS URAGE                    F
+
+ 3   ANTENEH HAMSALE HARISO              M
+
+ 4   ARSEMAWIT FITSUM TSEGAZEAB          F
+
+ 5   BAMLAKU TAMENME BIRHANU             M
+
+ 6   BETHEL SHIMELIS KASSA               F
+
+ 7   DAGIM DAWIT DARIMO                  M
+
+ 8   DAGMAWIT TESHOME MOGES              F
+
+ 9   DELINA FEKADU MAMO                  F
+
+10   DILAYEHU ALEMU GABISO               F
+
+11   EDLAWIT FIKADU FISIHA               F
+
+12   EFRATA ZENEBE ZARA                  F
+
+13   ELDANA BINIYAM DEMISSE              F
+
+14   ELTO ABREHAM RIKIBA                 F
+
+15   ESETE BERHANU NEGA                  F
+
+16   ESETEMARIAM ANTENEH GETINET         F
+
+17   EZANA MULAT TSEGA                   M
+
+18   FERIHA MUHABA AMAN                  F
+
+19   FIKIR BELAYNEH AYELE                F
+
+20   FIKRMARYAM ASSEFA BORENA            M
+
+21   HALELUYA TEMESGEN TADELE            F
+
+22   HANDEKINA TAREKEGN MAMO             F
+
+23   HILINA FANOS FANGICHA               F
+
+24   KALKIDAN ABERA ADDISU               F
+
+25   KALKIDAN EDIGET ENDALELELT          F
+
+26   KALKIDAN ZELALEM WOLDEAMANUEL       F
+
+27   KEDAMAWIT WONDWOSSEN WORKU          F
+
+28   LIDET TARIKU UGAMO                  F
+
+29   LOZA GELFETO GABISO                 F
+
+30   MAHLET YONAS TABOR                  F
+
+31   MAHLET ZEWDU TEKLETSADIK            F
+
+32   MARIAMAWIT PETROS GELMESA           F
+
+33   MARIYAMAWIT GIRMA AYALEW            F
+
+34   MEKDIM MEKONNEN GEBRE               F
+
+35   MEKLIT ABEBE WORKU                  F
+
+36   MEKLIT ABREHAM BOGALE               F
+
+37   MELONA NEBIYU ENDASHAW              F
+
+38   NAOMI FEKADESILASSE BEZA            F
+
+39   NARDOS ENDALE TEMESGEN              F
+40   NOBEL TOLA BEKELE               M
+
+41   NUHAMIN GENENE ABEBE            F
+
+42   PENIEL KETEMA KACHO             F
+
+43   SAMRAWIT TESFAYE WONDEMAGEGN    F
+
+44   SARON AREGA BARSE               F
+
+45   SARON ENDALE TESFAYE            F
+
+46   SELAM DESALEGN LAMBAMO          F
+
+47   SELAMAWIT SAMUEL YAYA           F
+
+48   SHALOM GEZAHEGN DEFARA          F
+
+49   SHALOM MULUGETA BEKELE          F
+
+50   TIYOBISTA ASHENAFI ASHENAFI     F
+
+51   TIYOBISTA KIBRE MOGES           F
+
+52   TSEDEY ASSEGID CHERINET         F
+NO
+
+
+
+
+                                         SE
+                                          X
+                               11B
+
+ 1   ABEL YIKUNOAMLAK WOLDU          M
+
+ 2   ABESELOM TESFAYE WONDIMU        M
+
+ 3   ABIGAEL KIBRU BEZA (N)          F
+
+ 4   BEAMLAK TESFAYE ALEMU           F
+
+ 5   BEMNET FASIL MULUGETA           F
+
+ 6   BINYAM ZELEKE KASSA             M
+
+ 7   BIRUK DANCHO DEBESSA            M
+
+ 8   BITANIYA DEMEKE MERGETA         F
+
+ 9   DAGIM MIGBAR ASSEFA             M
+
+10   EBENEZER TAREKEGN WORKNEH       M
+
+11   EBISA ABAYNEH KASU              M
+
+12   EMANDA ADUGNA DEBEBE            F
+
+13   ERMONEM DEREJE DESALEGN         F
+
+14   EYERUSALEM BINBESA YUBE         M
+
+15   EYOSIYAS DEMEKE SAMARO          M
+
+16   FIKIR GEZAHEGN WAJEBO           M
+
+17   FIREHIWOT GOBEZE DEJENE         F
+
+18   HANDAKINA DEBEBE DARTUMO        M
+
+19   HENOK HABTAMU TESHOME           M
+
+20   JALATA WAKO ARERI               M
+
+21   KALEAB FELEKE GEBRE             M
+
+22   KALEAB SEMU ZERGAW              M
+
+23   KIDUS CHANYALEW SINTAYEHU       M
+24   LIYA KELIL SEID                 F
+
+25   LOLA BIRUK GIRMA                F
+
+26   MAKIDA BIRUKAB ZEWDU            F
+
+27   MERON TESHOME TESISO (N)        F
+
+28   MISGANA ASSEFA DIKE (N)         F
+
+29   NAHOM ABEBE SHIMELIS            M
+
+30   NAOL ABAYNEH KASSU              M
+
+31   NATAN TADESSE ARFASO            M
+
+32   RAEY SAMUEL ADEM                F
+
+33   RUTH DIGAFE DESALEGN            F
+
+34   SAMKET MICHAEL HAILE            F
+
+35   SELAM DIGAFE TEMESGEN           F
+
+36   TEMESGEN TEFERA NIGUSSE         M
+
+37   TESFAKAL DESALEGN DANA          M
+
+38   TSINAT ABIYOT TADESSE           F
+
+39   YONATAN DIL LEGESSE             M
+
+40   YOSEPH BEKELE ANDARGE           M
+                                         SEX
+NO
+
+
+
+
+                               11C
+
+ 1   ADONAY AYELE GIRMA              M
+
+ 2   ANDINET YOSEPH DANGISO          M
+
+ 3   ASMAMAW EYASU YETERA            M
+
+ 4   BAHRAN TESFAYE ABEBE            M
+
+ 5   BETHEL SHEMSU GABISO            F
+
+ 6   BETHELHEM GETU TULU             F
+
+ 7   BIRUK GETAHUN TADELE            M
+
+ 8   CHIRISTINA BIRHANU MENGISTE     F
+
+ 9   DAGIM TAYE GEBRETSADIK          F
+
+10   ELIHAM ABDULAZIZ MELESSE        M
+
+11   ERKO SAMUEL JILO                M
+
+12   EYASU JORA ANJAJO               M
+
+13   EYUEL FANTAHUN GASARA           F
+
+14   EZANA KENAW ADMASSU             F
+
+15   FERIHAN KEMAL SHIFA             M
+
+16   FEVEN DESTA MENTISE             F
+
+17   FEYISA DEBEBE ASHENAKI          F
+
+18   FIKER MATIWOS MENA              F
+19   FIREHIWOT TADESSE MEKONNEN      M
+
+20   ISRAEL AYELE ADETO              M
+
+21   KALEAB ZELEKE FANTA             F
+
+22   MAHLET ALEM GEBREMEDHIN         M
+
+23   MEKLIT ASSEFA GETACHEW          F
+
+24   METASEBIYA HABTAMU MENTRE       M
+
+25   MIHRET LUKAS KAGAMO (N)         M
+
+26   MINTESINOT BARTEMA HAILE        M
+
+27   NAHOM KASSAYE MASEBO            M
+
+28   NAOD BALCHA BASSA               F
+
+29   NATAN BIRHANE KEBEDE            F
+
+30   NATNAHEL ADNEW NEGA             M
+
+31   NEBYU FREW BEKELE               M
+
+32   NIYANA MELLESSE CHUFAMO         M
+
+33   NUHAMIH NIGATU BOGALE           M
+
+34   SAMUEL DEBEBE BEYENE            F
+
+35   SAREM HABTU TEMUARI             M
+
+36   TESHAGER MILKIAS DULECHA        M
+
+37   TONI DAWIT BELETE               M
+
+38   YEMISRACH ZENA BEKELE           F
+
+39   YORDANOS MATHEWOS               F
+
+40   ZELALEM TAKELE FISSEHA          M
+                                         SEX
+NO
+
+
+
+
+                              11D
+ 1   ABENEZER TADELE TEKLU           M
+ 2   ABYALEW ZEKARIAS CHETTO         M
+ 3   ADONAY HAILESILASE REDA (N)     M
+ 4   ANANYA TAMRAT SEBSIBE           M
+ 5   ANENI WONDIMU WOLDE             F
+ 6   BEAMLAK SELAMYIHUN TEKA         F
+ 7   BEMIHIRETU ASSEFA SORSA         M
+ 8   BETSELOT BIRHANU HAILEMARIYAM   M
+ 9   BINIYAM YOHANNES GETACHEW       M
+10   DAGIM BENIAM TILAHUN            M
+11   DEBORAH SHIMELIS HAILEMICHAEL   F
+12   DEMISSE DAWIT DONKA             M
+13   DIBORA GOSHIME ANJULO           F
+14   EBENEZER TSEGAW SEYOUM          M
+ 15   ELDANA BELAY BELGUDA                        F
+ 16   ELTO ABEBE AYELE                            F
+ 17   ESHA ATINKUT GEREMEW                        F
+ 18   FASIKA ASHARE UGA                           F
+ 19   HAMERTY DANIEL WOLDEMICHAEL                 F
+ 20   HEMEN MILKIAS GEBRE                         F
+ 21   HIBETULA JEMAL JELALU                       F
+ 22   KALEAB LEMMA OWATO (N)                      M
+ 23   LEUL DESTA GEBISO                           M
+ 24   LEUL DESTA GEBISO                           M
+ 25   LIDIA ADDISU NIGATU                         F
+ 26   LIELT TIMOTIWOS KIA                         F
+ 27   LIYA ENGIDA TSEGAYE                         F
+ 28   MICHAEL YOHANNES SINTAYEHU                  M
+ 29   NARDOS TAMRU TESFAYE                        F
+ 30   NATNAEL SINTAYEHU ABEGAZA                   M
+ 31   NUHAMIN GIRMA GURARA                        F
+ 32   PENIEL MESFIN HANKAMO                       M
+ 33   RAHWA MERHATSDK GEBREEGZIYABHER             F
+ 34   SELAM TSEGAYE SOLOMON (N)                   F
+ 35   TEKALEGN BUYA BOTA                          M
+ 36   TSEGAZEAB ASCHALEW GEBRE                    M
+ 37   YABETS ENDALEWORK TESEMA                    M
+ 38   YADONAY ADEBABAY TEREKEGN                   M
+ 39   YAFET TAYE GEBRETSADIK                      M
+
+ 40   YEABSIRA ASSEFA ADALA (N)                   F
+ 41   YONATHAN GIRMAY LEAKE (N)                   M
+                                            SEX
+
+
+
+
+                           11E
+ABDULKADER NESRO SHUKURETO              M
+ABEM BEKELE MAMUYE                      M
+ABEM HAILEYESUS BELAY                   M
+ABIGIYA TEFERI MEKONNEN                 F
+
+ADONIAS MULUGETA KEBEDE (N)             M
+AMHA WONDIMAGEGN TESSEMA                M
+BETHEL DEREJE MUSSIE (N)                F
+BETTY HERANO SULITO                     F
+DAGIM ABIYOT REDAHEGNE                  M
+DAGIM WONDWOSSEN BOLKA                  M
+DAGMAWI YONAS BELAY                     M
+ELDANA MATHIOS GIRMA (N)      F
+HASSET HAILE DESU             M
+HILAN GETACHEW BERSISA (N)    F
+JANTES ASAYEHEGN BEKELE (N)   F
+KALKIDAN BELAY YENEW          F
+KALKIDAN TESFAYE DINDAMO      M
+KIBRU BEKELE ESAYAS           M
+LALO ZELEKE LAPISO            M
+LEUL DESTA GEBISO             M
+
+LIDIYA TAMELSEN THOMAS        F
+MEKLIT MESFIN GOSE            F
+NAHOM SHAMBEL GUTA            M
+NAOD DESTA WOLDEMICHAEL       M
+NARDOS AYALEW DEBEBE (N)      F
+PENIEL MESFIN HANKAMO         M
+RODAS MELEKOT TEFERA          F
+RODAS YARED ASRAT             F
+RUTH FANTAHUN GASARA          F
+SAMRAWIT SAMUEL GEBRE         F
+SHALOM GEREMEW NADEW          F
+SIMRET ASSEFA ENNO            F
+TEBAREK AMANUEL WOLDEBIRHAN   M
+THOMAS TSEGAYE FEKEDE         M
+TSION ASNAKEW ANAGAW          F
+YANET ABIY LEMA               F
+YEABTSEGA ZELEKE SHODE        M
+
+YEAMLAK CHIROTAW AYELE        F
+
+YIBELTAL HAMIMO BIMBE         M
+
+YOFTAHE ABINET ZELEKE         M
+
+YOSTENA YOHANNES HAILU        F
+

@@ -1,0 +1,632 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// COMBONI SCHOOL OS — DATA MODEL
+// The connection graph: every record belongs to a person, a
+// class, a subject, a teacher, an academic year and a moment.
+// ============================================================
+
+enum Role {
+  STUDENT
+  TEACHER
+  CLASS_TEACHER
+  ACADEMIC_ADMIN
+  SUPER_ADMIN
+  DIRECTOR
+  GUARDIAN
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+  ARCHIVED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  accessCode   String?  @unique // school-issued sign-in code for students/teachers
+  accessCodeYearId String? // optional rotation marker; student codes can remain permanent
+  passwordHash String
+  role         Role     @default(STUDENT)
+  displayName  String
+  avatarColor  String? // synthetic initials-avatar color
+  mustResetPassword Boolean @default(false) // true for intake-issued one-time passwords
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions       Session[]
+  student        Student?
+  teacher        Teacher?
+  guardianOf     GuardianLink[] @relation("GuardianUser")
+  sentMessages   Message[]       @relation("SentMessages")
+  notifications  Notification[]
+  conversationParticipations ConversationParticipant[]
+  auditLogs      AuditLog[]
+  announcements  Announcement[]
+  newsArticles   NewsArticle[]
+  outreachLogs  OutreachLog[]
+  uploads        FileAsset[]
+  directorMessages DirectorChatMessage[] @relation("DirectorChatUser")
+  teacherMessages   TeacherChatMessage[] @relation("TeacherChatUser")
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model AcademicYear {
+  id         String  @id // "2026/27"
+  name       String
+  startDate  DateTime
+  endDate    DateTime
+  isCurrent  Boolean @default(false)
+
+  terms         Term[]
+  enrollments   StudentEnrollment[]
+  assignments   SubjectAssignment[]
+  attendance    Attendance[]
+  dailyAttendance DailyAttendance[]
+  announcements Announcement[]
+}
+
+model Term {
+  id             String  @id
+  academicYearId String
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id])
+  name           String // "Semester 1"
+  startDate      DateTime
+  endDate        DateTime
+  isCurrent      Boolean @default(false)
+
+  assessments Assessment[]
+  assignments SubjectAssignment[]
+  termCompletions TermCompletion[]
+}
+
+// "Finish Semester" - a teacher's per class+subject+term sign-off that
+// their results entry is complete and ready to count toward report cards.
+// A status signal, not a hard lock: scores can still be corrected after.
+model TermCompletion {
+  id                  String   @id @default(cuid())
+  subjectAssignmentId String
+  subjectAssignment  SubjectAssignment @relation(fields: [subjectAssignmentId], references: [id], onDelete: Cascade)
+  termId              String
+  term                Term @relation(fields: [termId], references: [id])
+  teacherId           String
+  teacher             Teacher @relation(fields: [teacherId], references: [id])
+  completedAt         DateTime @default(now())
+
+  @@unique([subjectAssignmentId, termId])
+}
+
+model Grade {
+  id     String @id // "11"
+  level  Int
+  name   String // "Grade 11"
+  stream String // "Natural Science" | "Social Science" | "General"
+
+  sections    Section[]
+  assignments SubjectAssignment[]
+  enrollments StudentEnrollment[]
+}
+
+model Section {
+  id            String  @id // "11A"
+  gradeId       String
+  grade         Grade   @relation(fields: [gradeId], references: [id])
+  name          String // "A"
+  classTeacherId String?
+  classTeacher  Teacher? @relation("ClassTeacher", fields: [classTeacherId], references: [id])
+  room          String?
+
+  enrollments StudentEnrollment[]
+  assignments SubjectAssignment[]
+  dailyAttendance DailyAttendance[] @relation("DailyAttendanceSection")
+}
+
+model Student {
+  id          String        @id // ST-2026-0007 — permanent, system-generated
+  userId      String?       @unique
+  user        User?         @relation(fields: [userId], references: [id])
+  fullName    String
+  firstName   String
+  sex         String // "M" | "F"
+  photo       String? // synthetic, tracked
+  photoSynthetic Boolean @default(true)
+  guardianName  String?
+  guardianPhone String? // synthetic
+  address     String?
+  status      AccountStatus @default(ACTIVE)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  enrollments   StudentEnrollment[]
+  results       Result[]
+  attendance    Attendance[]
+  dailyAttendance DailyAttendance[] @relation("DailyAttendanceStudent")
+  achievements  Achievement[]
+  requests      Request[]       @relation("RequestCreator")
+  documents     Document[]
+  outreachLogs  OutreachLog[]
+  guardianLinks GuardianLink[] @relation("GuardianStudent")
+}
+
+// The family tie: a guardian user ↔ a student. One guardian may have
+// several children; a child may have several guardians (mother, father…).
+model GuardianLink {
+  id             String   @id @default(cuid())
+  guardianUserId String
+  guardianUser   User     @relation("GuardianUser", fields: [guardianUserId], references: [id], onDelete: Cascade)
+  studentId      String
+  student        Student  @relation("GuardianStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  relation       String   // "Mother" | "Father" | "Aunt" …
+  createdAt      DateTime @default(now())
+
+  @@unique([guardianUserId, studentId])
+  @@index([studentId])
+}
+
+model Teacher {
+  id        String   @id // TC-0001
+  userId    String?  @unique
+  user      User?    @relation(fields: [userId], references: [id])
+  fullName  String
+  subjectTaught String // main subject name for chips
+  email     String
+  phone     String?
+  photo     String?
+  title     String // "Mr." | "Sr." | "Ms."
+  // director-granted publishing permissions (default off)
+  canPostGallery Boolean @default(false)
+  canPostNews    Boolean @default(false)
+  createdAt DateTime @default(now())
+
+  assignments      SubjectAssignment[]
+  classTeacherOf   Section[]         @relation("ClassTeacher")
+  attendanceTaken  Attendance[]
+  dailyRecorded    DailyAttendance[] @relation("DailyAttendanceRecorder")
+  assessmentsMade  Assessment[]   @relation("AssessmentCreator")
+  corrections      Result[]          @relation("ResultCorrections")
+  requestsHandled  Request[]         @relation("RequestHandler")
+  termCompletions  TermCompletion[]
+}
+
+// One subject offering: Grade 11A → Physics → Teacher X → 2026/27
+model SubjectAssignment {
+  id             String @id // SA-0001
+  subjectId      String
+  gradeId        String
+  sectionId      String
+  teacherId      String
+  academicYearId String
+  termId         String?
+
+  subject      Subject     @relation(fields: [subjectId], references: [id])
+  grade        Grade       @relation(fields: [gradeId], references: [id])
+  section      Section     @relation(fields: [sectionId], references: [id])
+  teacher      Teacher     @relation(fields: [teacherId], references: [id])
+  academicYear AcademicYear @relation(fields: [academicYearId], references: [id])
+  term         Term?       @relation(fields: [termId], references: [id])
+
+  slots      TimetableSlot[]
+  assessments Assessment[]
+  resources  Resource[]
+  conversation Conversation?
+  termCompletions TermCompletion[]
+}
+
+model Subject {
+  id          String @id // "PHY"
+  name        String
+  code        String
+  color       String // fixed accent — reused everywhere
+  icon        String // lucide icon key
+  description String?
+
+  assignments SubjectAssignment[]
+}
+
+// The schedule graph node: Monday 7:30 — Grade 11A — Physics — Teacher X
+model TimetableSlot {
+  id                String @id
+  subjectAssignmentId String
+  dayOfWeek         Int // 1=Mon .. 5=Fri
+  startMinutes      Int // 450 = 07:30
+  endMinutes        Int
+  room              String
+
+  subjectAssignment SubjectAssignment @relation(fields: [subjectAssignmentId], references: [id])
+  attendance        Attendance[]
+}
+
+model Attendance {
+  id         String @id @default(cuid())
+  studentId  String
+  student    Student @relation(fields: [studentId], references: [id])
+  date       DateTime
+  slotId     String?
+  slot       TimetableSlot? @relation(fields: [slotId], references: [id])
+  subjectId  String?
+  teacherId  String?
+  teacher    Teacher? @relation(fields: [teacherId], references: [id])
+  status     String // PRESENT | ABSENT | LATE | EXCUSED
+  note       String?
+  academicYearId String
+  academicYear AcademicYear @relation(fields: [academicYearId], references: [id])
+  recordedAt DateTime @default(now())
+
+  @@index([studentId, date])
+}
+
+model Assessment {
+  id                  String @id // AS-0001
+  subjectAssignmentId String
+  name                String // "Test 2"
+  type                String // TEST | ASSIGNMENT | MIDTERM | FINAL | PRACTICAL | PROJECT | QUIZ
+  maxScore            Float
+  date                DateTime
+  termId              String
+  term                Term   @relation(fields: [termId], references: [id])
+  status              String @default("DRAFT") // DRAFT | REVIEW | PUBLISHED
+  weight              Float @default(1)
+  createdByTeacherId  String?
+  createdByTeacher    Teacher?  @relation("AssessmentCreator", fields: [createdByTeacherId], references: [id])
+  publishedAt         DateTime?
+  createdAt           DateTime @default(now())
+
+  subjectAssignment SubjectAssignment @relation(fields: [subjectAssignmentId], references: [id])
+  results           Result[]
+
+  @@index([subjectAssignmentId])
+}
+
+model Result {
+  id           String @id @default(cuid())
+  assessmentId String
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  studentId    String
+  student      Student   @relation(fields: [studentId], references: [id])
+  score        Float
+  originalScore Float? // kept when corrected
+  correctedById String?
+  correctedBy  Teacher?  @relation("ResultCorrections", fields: [correctedById], references: [id])
+  correctedAt  DateTime?
+  correctionReason String?
+  comment      String?
+  seenAt       DateTime?
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  @@unique([assessmentId, studentId])
+}
+
+model StudentEnrollment {
+  id             String @id
+  studentId      String
+  student        Student @relation(fields: [studentId], references: [id])
+  academicYearId String
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id])
+  gradeId        String
+  grade          Grade @relation(fields: [gradeId], references: [id])
+  sectionId      String
+  section        Section @relation(fields: [sectionId], references: [id])
+  rollNumber     Int
+  isCurrent      Boolean @default(false)
+  archivedJson   String? // frozen snapshot of year-end data
+
+  @@unique([studentId, academicYearId])
+  @@index([sectionId])
+}
+
+model Announcement {
+  id          String @id @default(cuid())
+  title       String
+  body        String
+  category    String // ACADEMIC | EVENT | FAITH | SPORT | DISCIPLINE | GENERAL
+  audience    String // ALL | GRADE | SECTION | STAFF
+  gradeId     String?
+  sectionId   String?
+  pinned      Boolean @default(false)
+  authorId    String
+  author      User @relation(fields: [authorId], references: [id])
+  academicYearId String?
+  academicYear  AcademicYear? @relation(fields: [academicYearId], references: [id])
+  publishedAt  DateTime @default(now())
+}
+
+model SchoolEvent {
+  id          String @id @default(cuid())
+  title       String
+  description String
+  category    String // FAITH | ACADEMIC | SPORT | CULTURAL | TRIP | AWARD
+  location    String
+  startDate   DateTime
+  endDate     DateTime?
+  coverPhoto  String?
+  galleryPhotoIds String? // JSON array
+  academicYearId String?
+}
+
+model NewsArticle {
+  id          String @id @default(cuid())
+  title       String
+  excerpt     String
+  body        String
+  category    String // ACHIEVEMENT | FAITH | SPORT | ACADEMIC | COMMUNITY | ADMISSIONS
+  coverPhoto  String
+  photos      String? // JSON array of extra photo urls (coverPhoto is always photo #1)
+  featured    Boolean @default(false)
+  authorId    String
+  author      User @relation(fields: [authorId], references: [id])
+  relatedEventId String?
+  publishedAt DateTime @default(now())
+}
+
+// The DAILY register: one homeroom check per student per date. The legacy
+// per-lesson Attendance table stays untouched as history.
+model DailyAttendance {
+  id             String @id // AT-{date}-{studentId}
+  studentId      String
+  student        Student @relation("DailyAttendanceStudent", fields: [studentId], references: [id])
+  sectionId      String
+  section        Section @relation("DailyAttendanceSection", fields: [sectionId], references: [id])
+  date           DateTime // date-only (00:00 UTC)
+  status         String // PRESENT | ABSENT | LATE | EXCUSED
+  note           String?
+  recordedByTeacherId String?
+  recordedByTeacher   Teacher? @relation("DailyAttendanceRecorder", fields: [recordedByTeacherId], references: [id])
+  academicYearId String
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id])
+  recordedAt     DateTime @default(now())
+
+  @@unique([studentId, date])
+  @@index([sectionId, date])
+  @@index([studentId, academicYearId])
+}
+
+model GalleryAlbum {
+  id          String @id @default(cuid())
+  title       String
+  description String
+  category    String // SPORTS | ACADEMIC | FAITH | TRIPS | AWARDS | GRADUATION | CLUBS | CAMPUS
+  coverPhoto  String
+  photos      String // JSON array of photo urls
+  featured    Boolean @default(false)
+  eventDate   DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model Resource {
+  id          String @id @default(cuid())
+  title       String
+  description String
+  type        String // PDF | SLIDES | VIDEO | LINK | WORKSHEET
+  url         String
+  subjectAssignmentId String?
+  subjectAssignment   SubjectAssignment? @relation(fields: [subjectAssignmentId], references: [id])
+  uploadedById String?
+  createdAt   DateTime @default(now())
+}
+
+model Conversation {
+  id        String @id @default(cuid())
+  type      String // DIRECT | CLASS_GROUP | SUBJECT_GROUP
+  title     String?
+  subjectAssignmentId String? @unique
+  subjectAssignment   SubjectAssignment? @relation(fields: [subjectAssignmentId], references: [id])
+  sectionId  String?
+  createdById String?
+  createdAt  DateTime @default(now())
+  lastMessageAt DateTime @default(now())
+
+  participants ConversationParticipant[]
+  messages     Message[]
+}
+
+model ConversationParticipant {
+  id             String @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User @relation(fields: [userId], references: [id])
+  studentId      String?
+  lastReadAt     DateTime?
+
+  @@unique([conversationId, userId])
+}
+
+model Message {
+  id             String @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User @relation("SentMessages", fields: [senderId], references: [id])
+  body           String
+  contextType    String? // RESULT_CARD | ABSENCE_CARD | EVENT_CARD | ANNOUNCEMENT_CARD
+  contextJson    String? // payload for embedded live cards
+  parentId       String? // reply threading
+  parent         Message? @relation("MessageThread", fields: [parentId], references: [id])
+  replies        Message[] @relation("MessageThread")
+  forwardedFromId String? // original message id when forwarded
+  forwardedFrom  Message? @relation("ForwardedMessages", fields: [forwardedFromId], references: [id])
+  forwards       Message[] @relation("ForwardedMessages")
+  attachmentId   String? // attached FileAsset
+  attachment     FileAsset? @relation(fields: [attachmentId], references: [id])
+  sentAt         DateTime @default(now())
+  readAt         DateTime?
+
+  @@index([conversationId, sentAt])
+}
+
+// Uploaded file (photo / document) attached to messages.
+// Bytes live on disk under uploads/, this row is the metadata.
+model FileAsset {
+  id           String   @id @default(cuid())
+  name         String   // original filename
+  mime         String
+  size         Int      // bytes
+  path         String   // absolute-ish path on disk (uploads/<id><ext>)
+  uploadedById String
+  uploadedBy   User     @relation(fields: [uploadedById], references: [id])
+  createdAt    DateTime @default(now())
+
+  messages     Message[]
+  directorUpload DirectorUpload?
+  teacherUpload  TeacherUpload?
+}
+
+model Notification {
+  id         String @id @default(cuid())
+  userId     String
+  user       User @relation(fields: [userId], references: [id])
+  type       String // RESULT_PUBLISHED | RESULT_CORRECTED | ANNOUNCEMENT | EVENT | REQUEST_UPDATE | ACHIEVEMENT | MESSAGE
+  title      String
+  body       String
+  link       String? // client-side route key
+  read       Boolean @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([userId, read])
+}
+
+model Achievement {
+  id          String @id @default(cuid())
+  studentId   String
+  student     Student @relation(fields: [studentId], references: [id])
+  title       String
+  description String
+  icon        String
+  tier        String // GOLD | SILVER | BRONZE
+  date        DateTime
+  academicYearId String?
+}
+
+model Request {
+  id          String @id @default(cuid())
+  studentId   String
+  student     Student @relation("RequestCreator", fields: [studentId], references: [id])
+  type        String // ABSENCE_EXPLANATION | DOCUMENT | CORRECTION | OTHER
+  subjectId   String?
+  absenceDate DateTime?
+  slotId      String?
+  body        String
+  status      String @default("PENDING") // PENDING | UNDER_REVIEW | APPROVED | REJECTED
+  response    String?
+  handledById String?
+  handledBy   Teacher? @relation("RequestHandler", fields: [handledById], references: [id])
+  handledAt   DateTime?
+  createdAt   DateTime @default(now())
+
+  @@index([status])
+}
+
+model Document {
+  id            String @id @default(cuid())
+  studentId     String
+  student       Student @relation(fields: [studentId], references: [id])
+  title         String
+  type          String // TRANSCRIPT | CERTIFICATE | REPORT_CARD | MEDICAL | LETTER
+  accessLevel   String // STUDENT | PARENT | STAFF | ADMIN
+  url           String
+  uploadedById  String?
+  createdAt     DateTime @default(now())
+}
+
+model OutreachLog {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id])
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  channel   String   // PHONE | MEETING | VISIT | LETTER
+  summary   String
+  outcome   String   // ACKNOWLEDGED | FOLLOW_UP | NO_CONTACT | RESOLVED
+  followUp  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([studentId, createdAt])
+}
+
+model AuditLog {
+  id         String @id @default(cuid())
+  userId     String?
+  user       User?  @relation(fields: [userId], references: [id])
+  action     String // STUDENT_EDIT | ROLL_NUMBER_CHANGE | RESULT_PUBLISH | RESULT_CORRECT ...
+  entityType String
+  entityId   String
+  detail     String
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// ============================================================
+// LUMEN — the Director AI brain. Chat transcript + parsed files.
+// ============================================================
+
+model DirectorChatMessage {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation("DirectorChatUser", fields: [userId], references: [id], onDelete: Cascade)
+  role        String   // "user" | "assistant"
+  content     String   // markdown text
+  stepsJson   String?  // JSON array of executed agent steps (assistant only)
+  uploadIds   String?  // JSON array of DirectorUpload ids attached to this message
+  toolCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model DirectorUpload {
+  id          String   @id @default(cuid())
+  assetId     String   @unique
+  asset       FileAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  userId      String
+  fileName    String
+  kind        String   // "pdf" | "docx" | "text" | "image" | "other"
+  parsedText  String   @default("")
+  charCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model TeacherChatMessage {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation("TeacherChatUser", fields: [userId], references: [id], onDelete: Cascade)
+  role        String   // "user" | "assistant"
+  content     String   // markdown text
+  stepsJson   String?  // JSON array of executed agent steps (assistant only)
+  uploadIds   String?  // JSON array of TeacherUpload ids attached to this message
+  toolCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model TeacherUpload {
+  id          String   @id @default(cuid())
+  assetId     String   @unique
+  asset       FileAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  userId      String
+  fileName    String
+  kind        String   // "pdf" | "docx" | "text" | "image" | "other"
+  parsedText  String   @default("")
+  charCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
